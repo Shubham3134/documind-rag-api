@@ -1,0 +1,23 @@
+# Runs DocuMind with a free local LLM (Ollama). No API key needed.
+# First run: docker compose up -d && docker compose exec ollama ollama pull llama3.2
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+
+  documind:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      LLM_PROVIDER: ollama
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: llama3.2
+    depends_on:
+      - ollama
+
+volumes:
+  ollama-data:
